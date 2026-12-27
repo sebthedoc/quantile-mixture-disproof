@@ -23,8 +23,8 @@ For n >= 2 and a doubly stochastic matrix Lambda:
   with decreasing densities if and only if Lambda is a permutation matrix. The same holds for strictly
   decreasing, increasing and strictly increasing densities.
 - One law with a strictly decreasing density separates the aggregation sets of its scaled versions for every n
-  and all positive a, b with equal sums and max b < max a. The cases with b majorised by a and max b = max a
-  are not decided.
+  and all positive a, b with equal sums and max b < max a. The cases with b majorised by a and max b = max a,
+  b not a permutation of a, are not decided.
 - A lower bound for the total variation distance between the separating law and the other aggregation set.
   It is a lower bound only.
 

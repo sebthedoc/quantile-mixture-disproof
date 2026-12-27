@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "If you use this note or Lean formalization, please cite it using the metadata below."
+type: software
+title: "A Counterexample to the Quantile Mixture Conjecture of Chen, Liu, Liu and Wang (Note and Lean 4 Proof)"
+authors:
+  - family-names: Sonntag
+    given-names: Sebastian
+    affiliation: Tampere University
+version: 1.0.0
+license: Apache-2.0
+keywords:
+  - risk aggregation
+  - dependence uncertainty
+  - quantile mixture
+  - counterexample
+  - formal verification
+  - Lean 4

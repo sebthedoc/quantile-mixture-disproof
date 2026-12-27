@@ -1,5 +1,7 @@
 # A Counterexample to the Quantile Mixture Conjecture of Chen, Liu, Liu and Wang
 
+Archived on Zenodo: [doi:10.5281/zenodo.25693128](https://doi.org/10.5281/zenodo.25693128) (version 1.0.0).
+
 A refutation of the conjecture was announced earlier by Zixuan He (Zenodo 10.5281/zenodo.24669509, 30 November 2026). That record has since been removed. We have not seen it, including any proof it gave, and we claim no priority.
 
 Source: Y. Chen, P. Liu, Y. Liu and R. Wang, *Ordering and inequalities for mixtures on risk aggregation*, arXiv:2007.12338v2, Conjecture 1 (Mathematical Finance 32, 421-451; the journal text was not read).

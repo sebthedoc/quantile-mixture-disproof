@@ -1,9 +1,11 @@
 \documentclass[11pt,a4paper]{article}
 \usepackage[T1]{fontenc}
-\usepackage{lmodern,amsmath,amssymb,amsthm,geometry,hyperref}
+\usepackage{lmodern,amsmath,amssymb,amsthm,geometry}
+\usepackage[hidelinks]{hyperref}
 \geometry{margin=28mm}
 \newtheorem{theorem}{Theorem}
 \newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
 \newcommand{\D}{\mathcal{D}_n}
 \newcommand{\ind}[1]{\mathbf{1}_{\{#1\}}}
 \title{A counterexample to the quantile mixture conjecture\\of Chen, Liu, Liu and Wang}
@@ -12,16 +14,16 @@
 \begin{document}
 \maketitle
 \begin{abstract}
-Conjecture~1 of Chen, Liu, Liu and Wang (arXiv:2007.12338v2) is false, already in its weakest form (iii), for every $n\ge2$. The counterexample is a mixture of two uniform laws, and the proof rests on a counting inequality. The failure of form (iii) is checked in Lean~4. A refutation of the conjecture was announced earlier by Zixuan He (Zenodo 10.5281/zenodo.24669509, 30 November 2026). That record has since been removed. We have not seen it, including any proof it gave, and we claim no priority.
+Conjecture~1 of Chen, Liu, Liu and Wang (arXiv:2007.12338v2) is false, already in its weakest form (iii), for every $n\ge2$ and every strictly positive non-uniform weight vector. The counterexample is a mixture of two uniform laws, and the proof rests on a counting inequality. This failure of form (iii), with a non-increasing density, is checked in Lean~4. That the inclusion also fails with strictly decreasing densities is a hand argument. In Section~9, before Conjecture~1, the authors write of their Proposition~2 (uniform marginals, $n\ge3$): ``It remains unclear whether the same conclusion holds for $n = 2$ or other choices of $\Lambda$.'' A uniform example with a proof by hand shows that the conclusion does not hold for $n=2$. A refutation of the conjecture was announced earlier by Zixuan He (Zenodo 10.5281/zenodo.24669509, 30 November 2026). That record has since been removed. We have not seen it, including any proof it gave, and we claim no priority.
 \end{abstract}
 
 \section{Statement}
-For laws $F_1,\dots,F_n$ on $\mathbb{R}$ let $\D(F_1,\dots,F_n)$ be the set of laws of $X_1+\dots+X_n$, where $X_i\sim F_i$ have an arbitrary dependence on an atomless probability space. For $a>0$ let $F^{a}$ be the law of $aX$ with $X\sim F$, and let $\Delta_n$ be the unit simplex. Let $\mathcal{M}_D$ be the laws with a decreasing (non-strictly) density on their support.
+For laws $F_1,\dots,F_n$ on $\mathbb{R}$ let $\D(F_1,\dots,F_n)$ be the set of laws of $X_1+\dots+X_n$, where $X_i\sim F_i$ have an arbitrary dependence on an atomless probability space. For $a\ge0$ let $F^{a}$ be the law of $aX$ with $X\sim F$, so that $F^{0}$ is the point mass at $0$, and let $\Delta_n$ be the unit simplex. Let $\mathcal{M}_D$ be the laws with a decreasing (non-strictly) density on their support.
 
-Conjecture~1 of \cite{CLLW} asserts that $\D(\mathbf F)\subset\D(\Lambda\otimes\mathbf F)$ for every tuple $\mathbf F$ of laws in $\mathcal{M}_D$ and every doubly stochastic matrix $\Lambda$, where $\Lambda\otimes\mathbf F$ is the tuple of quantile mixtures. Its weakest form reads:
+Conjecture~1 of \cite{CLLW} asserts that $\D(\mathbf F)\subseteq\D(\Lambda\otimes\mathbf F)$ for every tuple $\mathbf F$ of laws in $\mathcal{M}_D$ and every doubly stochastic matrix $\Lambda$, where $\Lambda\otimes\mathbf F$ is the tuple of quantile mixtures. Its weakest form reads:
 \begin{quote}
 (iii) for $F\in\mathcal{M}_D$ and $(\lambda_1,\dots,\lambda_n)\in\Delta_n$,
-$\D(F^{n\lambda_1},\dots,F^{n\lambda_n})\subset\D(F,\dots,F)$.
+$\D(F^{n\lambda_1},\dots,F^{n\lambda_n})\subseteq\D(F,\dots,F)$.
 \end{quote}
 
 \paragraph{Prior work.} A refutation of the conjecture was announced earlier by Zixuan He (Zenodo 10.5281/zenodo.24669509, 30 November 2026). That record has since been removed. We have not seen it, including any proof it gave, and we claim no priority.
@@ -34,7 +36,7 @@ where $\varepsilon>0$ satisfies $n\varepsilon<1$ and
 \begin{equation}\label{small}
 \varepsilon\Bigl(\sum_{i=1}^n\frac1{a_i}+n-2\Bigr)<\frac{1-1/M}{n}.
 \end{equation}
-Then $F\in\mathcal{M}_D$ and $\D(F^{a_1},\dots,F^{a_n})\not\subset\D(F,\dots,F)$.
+Since $M>1$, the right side of \eqref{small} is positive, so such $\varepsilon$ exist. Then $F\in\mathcal{M}_D$ and $\D(F^{a_1},\dots,F^{a_n})\nsubseteq\D(F,\dots,F)$.
 \end{theorem}
 The density of $F$ is a non-increasing step function on $[0,1]$, so $F\in\mathcal{M}_D$. The two sets are separated by the quantity $P(S>n\varepsilon)+P(S>1)$.
 
@@ -63,7 +65,20 @@ By \eqref{small} the sum of the two right sides exceeds $1+(n-2)\varepsilon$. By
 
 \paragraph{An instance.} For $n=2$, $\lambda=(3/4,1/4)$ and $\varepsilon=1/20$ the construction gives $P(S>1/10)+P(S>1)\ge 13/15+1/6=31/30$, while every coupling of two copies of $F$ gives at most $1$.
 
-\section{Consequences}
+\section{Uniform marginals, \texorpdfstring{$n=2$}{n=2}}
+Proposition~2 of \cite{CLLW} states that $\D(\mathbf F)\subseteq\D(\Lambda\otimes\mathbf F)$ for uniform marginals, $n\ge3$ and all entries of $\Lambda$ equal to $1/n$. In Section~9, before Conjecture~1, the authors write: ``It remains unclear whether the same conclusion holds for $n = 2$ or other choices of $\Lambda$.'' The following answers the case $n=2$ in the negative. It is proved by hand and is not formalised.
+
+\begin{proposition}\label{uniform}
+\[\mathcal{D}_2(U[-1,1],U[-1/2,1/2])\nsubseteq\mathcal{D}_2(U[-3/4,3/4],U[-3/4,3/4]),\]
+where $U[-3/4,3/4]$ is the quantile average of the two laws on the left.
+\end{proposition}
+\begin{proof}
+Let $X\sim U[-1,1]$ and $Y=\operatorname{sign}(X)/2-X$. Then $Y\sim U[-1/2,1/2]$, and $X+Y$ takes the values $\pm1/2$ with probability $1/2$ each. Suppose that $X_1,X_2\sim U[-3/4,3/4]$ and that $X_1+X_2$ has this law. If $|X_1|>1/4$, then $X_2=\pm1/2-X_1$ and $|X_2|\le3/4$ force $|X_2|\le1/4$. But $P(|X_1|>1/4)=2/3$ and $P(|X_2|\le1/4)=1/3$, a contradiction.
+\end{proof}
+
+The impossibility also follows from Theorem~3.4 of \cite{MWW} (numbering of arXiv:1811.11981v2): a two-point law with mean $1$ on $\{c,c+b\}$, $b>0$, is the law of a sum of two $U[0,1]$ variables if and only if $1/b$ is an integer. Here $(X_1+X_2+3/2)/(3/2)$ would take the values $2/3$ and $4/3$, so $b=2/3$. Proposition~\ref{uniform} is also a failure of (iii) with $\lambda=(2/3,1/3)$; it does not cover other $n$ or $\lambda$.
+
+\section{Consequences}\label{cons}
 The statements in this section are proved by hand and are not formalised.
 
 \paragraph{The other forms.} Forms (i) and (ii) of \cite{CLLW} and its main statement imply (iii), so they are false as well. For the main statement take $\mathbf F=(F^{a_1},\dots,F^{a_n})$ and all entries of $\Lambda$ equal to $1/n$: since the $a_i$ average to one, $\Lambda\otimes\mathbf F=(F,\dots,F)$.
@@ -73,8 +88,6 @@ The statements in this section are proved by hand and are not formalised.
 \paragraph{Strictly decreasing densities.} Let $H$ have density $2(1-x)$ on $[0,1]$ and put $G=(1-d)F+dH$ with $0<d<1$. Then $G$ has a strictly decreasing density and total variation distance at most $d$ from $F$. Couplings of copies of $G$ can be glued to couplings of copies of $F$, and likewise for the scaled laws, so that the two vectors differ with probability at most $nd$. Each of the two probabilities then moves by at most $nd$. The separation survives if
 \[4nd<\frac{1-1/M}{n}-\varepsilon\Bigl(\sum_{i=1}^n\frac1{a_i}+n-2\Bigr).\]
 
-\paragraph{Uniform marginals, $n=2$.} Let $X\sim U[-1,1]$ and $Y=\operatorname{sign}(X)/2-X$. Then $Y\sim U[-1/2,1/2]$ and $X+Y=\pm1/2$. This law is not attainable with both marginals $U[-3/4,3/4]$: there $|X|>1/4$ has probability $2/3$ and, with $X+Y=\pm1/2$, forces $|Y|\le1/4$, an event of probability $1/3$. This is (iii) with $\lambda=(2/3,1/3)$ for a uniform law. It does not cover other $n$ or $\lambda$.
-
 \section{What is checked in Lean}
 The file \texttt{lean/QuantileMixture.lean} (Lean 4.36.0, Mathlib v4.36.0) proves:
 \begin{itemize}
@@ -82,11 +95,12 @@ The file \texttt{lean/QuantileMixture.lean} (Lean 4.36.0, Mathlib v4.36.0) prove
 \item \texttt{not\_subset}: the failure under $n\varepsilon<1$ and \eqref{small};
 \item \texttt{F\_eq\_withDensity}, \texttt{density\_antitone}, \texttt{density\_support}: $F$ has the stated non-increasing density on $[0,1]$.
 \end{itemize}
-It uses only the axioms \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}. In Lean, $\D$ is defined through couplings, that is, probability measures on $\mathbb{R}^n$ with the given marginals. That this gives the same set of laws as random variables on an atomless space is standard and not formalised. The whole of Section~3 is not formalised.
+It uses only the axioms \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}. In Lean, $\D$ is defined through couplings, that is, probability measures on $\mathbb{R}^n$ with the given marginals. That this gives the same set of laws as random variables on an atomless space is standard and not formalised. Sections~3 and~4 are not formalised.
 
 The method is elementary. It does not touch the inequality for Value-at-Risk that \cite{CLLW} proves. The counterexample, the proof, the Lean file, the check of the statement and the search for an earlier answer were produced by AI; the search was not exhaustive, and no human referee has examined the work.
 
 \begin{thebibliography}{9}
-\bibitem{CLLW} Y.~Chen, P.~Liu, Y.~Liu and R.~Wang, Ordering and inequalities for mixtures on risk aggregation, arXiv:2007.12338v2; \emph{Mathematical Finance} 32, 421--451. The arXiv version is the one used here; the journal text was not read.
+\bibitem{CLLW} Y.~Chen, P.~Liu, Y.~Liu and R.~Wang, Ordering and inequalities for mixtures on risk aggregation, arXiv:2007.12338v2; \emph{Mathematical Finance} 32 (2022), 421--451, \href{https://doi.org/10.1111/mafi.12323}{doi:10.1111/mafi.12323}. The arXiv version is the one used here; the journal text was not read.
+\bibitem{MWW} T.~Mao, B.~Wang and R.~Wang, Sums of standard uniform random variables, arXiv:1811.11981v2; \emph{Journal of Applied Probability} 56 (2019), 918--936, \href{https://doi.org/10.1017/jpr.2019.52}{doi:10.1017/jpr.2019.52}. The arXiv version is the one used here.
 \end{thebibliography}
 \end{document}

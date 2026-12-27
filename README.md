@@ -6,7 +6,7 @@ A refutation of the conjecture was announced earlier by Zixuan He (Zenodo 10.528
 
 Source: Y. Chen, P. Liu, Y. Liu and R. Wang, *Ordering and inequalities for mixtures on risk aggregation*, arXiv:2007.12338v2, Conjecture 1 (Mathematical Finance 32, 421-451; the journal text was not read).
 
-Conjecture 1 of Chen, Liu, Liu and Wang is false, already in its weakest form (iii), for every n >= 2 (Lean-checked).
+Conjecture 1 of Chen, Liu, Liu and Wang is false, already in its weakest form (iii), for every n >= 2 and every strictly positive non-uniform weight vector (Lean-checked).
 
 ## The counterexample
 
@@ -29,8 +29,11 @@ The file also checks the instance n = 2, lambda = (3/4, 1/4), eps = 1/20. It con
 ## Not formalised
 
 - The other forms (i), (ii) and the main statement are false because each implies (iii). This is a hand argument.
-- The versions for increasing and for strictly decreasing densities, and the example with uniform laws for
-  n = 2, are hand arguments.
+- The versions for increasing and for strictly decreasing densities are hand arguments.
+- A uniform example shows that the conclusion of the paper's Proposition 2 does not hold for n = 2, a case
+  the authors call unclear (Section 9, before Conjecture 1). It is a hand proof; the impossibility in it also
+  follows from Theorem 3.4 of Mao, Wang and Wang, *Sums of standard uniform random variables*
+  (arXiv:1811.11981v2).
 - The paper speaks of random variables on an atomless space and Lean of couplings. That the two give the same
   laws is standard and not formalised.
 
@@ -57,7 +60,7 @@ variables.
 ```text
 lean/QuantileMixture.lean
 note/quantile-mixture-note.tex, .pdf
-CITATION.cff, LICENSE, RELEASE_NOTES_v1.0.0.md, .zenodo.json
+CITATION.cff, LICENSE, RELEASE_NOTES_v1.0.0.md, RELEASE_NOTES_v1.0.1.md, .zenodo.json
 lakefile.toml, lake-manifest.json, lean-toolchain
 ```
 

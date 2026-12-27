@@ -1,7 +1,7 @@
 {
   "title": "A Counterexample to the Quantile Mixture Conjecture of Chen, Liu, Liu and Wang (Note and Lean 4 Proof)",
   "upload_type": "software",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "creators": [
     {
       "name": "Sonntag, Sebastian",
@@ -9,7 +9,7 @@
     }
   ],
   "license": "Apache-2.0",
-  "description": "<p>A refutation of the conjecture was announced earlier by Zixuan He (Zenodo 10.5281/zenodo.24669509, 30 November 2026). That record has since been removed. We have not seen it, including any proof it gave, and we claim no priority.</p><p>Conjecture 1 of Chen, Liu, Liu and Wang (arXiv:2007.12338v2) is false, already in its weakest form (iii), for every n &gt;= 2 (Lean-checked).</p><p>The record contains a short note, a Lean 4 proof of the failure of form (iii) and the statements about the decreasing density, and pinned build files. The consequences for the other forms of the conjecture and the further examples are hand arguments and are not formalised.</p>",
+  "description": "<p>A refutation of the conjecture was announced earlier by Zixuan He (Zenodo 10.5281/zenodo.24669509, 30 November 2026). That record has since been removed. We have not seen it, including any proof it gave, and we claim no priority.</p><p>Conjecture 1 of Chen, Liu, Liu and Wang (arXiv:2007.12338v2) is false, already in its weakest form (iii), for every n &gt;= 2 and every strictly positive non-uniform weight vector (Lean-checked).</p><p>The record contains a short note, a Lean 4 proof of the failure of form (iii) and the statements about the decreasing density, and pinned build files. The consequences for the other forms of the conjecture and the further examples are hand arguments and are not formalised.</p>",
   "keywords": [
     "risk aggregation",
     "dependence uncertainty",

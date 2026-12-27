@@ -1,7 +1,7 @@
 {
   "title": "A Counterexample to the Quantile Mixture Conjecture of Chen, Liu, Liu and Wang (Note and Lean 4 Proof)",
   "upload_type": "software",
-  "version": "1.0.1",
+  "version": "1.1.0",
   "creators": [
     {
       "name": "Sonntag, Sebastian",
@@ -9,7 +9,7 @@
     }
   ],
   "license": "Apache-2.0",
-  "description": "<p>A refutation of the conjecture was announced earlier by Zixuan He (Zenodo 10.5281/zenodo.24669509, 30 November 2026). That record has since been removed. We have not seen it, including any proof it gave, and we claim no priority.</p><p>Conjecture 1 of Chen, Liu, Liu and Wang (arXiv:2007.12338v2) is false, already in its weakest form (iii), for every n &gt;= 2 and every strictly positive non-uniform weight vector (Lean-checked).</p><p>The record contains a short note, a Lean 4 proof of the failure of form (iii) and the statements about the decreasing density, and pinned build files. The consequences for the other forms of the conjecture and the further examples are hand arguments and are not formalised.</p>",
+  "description": "<p>A refutation of the conjecture was announced earlier by Zixuan He (Zenodo 10.5281/zenodo.24669509, 30 November 2026). That record has since been removed. We have not seen it, including any proof it gave, cannot tell whether it contains any of the results here, and claim no priority.</p><p>Conjecture 1 of Chen, Liu, Liu and Wang (arXiv:2007.12338v2) is false, already in its weakest form (iii), for every n &gt;= 2 and every strictly positive non-uniform weight vector. For doubly stochastic Lambda the inclusion holds for all decreasing densities if and only if Lambda is a permutation matrix. One law with a strictly decreasing density separates the aggregation sets for all n and all positive scale vectors a, b with equal sums and max b &lt; max a. A total variation lower bound is given.</p><p>For the authors' question on uniform marginals: for n = 2 and all entries of Lambda equal to 1/2 the conclusion fails; for uniform marginals and other Lambda the question remains open.</p><p>The record contains a note, Lean 4 proofs and pinned build files. The uniform example, the step to forms (i) and (ii) and the limit form of the distance bound are not formalised. The counterexample, the classification, the universal law, the distance bound, the proofs, the Lean files, the check of the statements and the search for an earlier answer were produced by AI; the search was not exhaustive, and no human referee has examined the work.</p>",
   "keywords": [
     "risk aggregation",
     "dependence uncertainty",

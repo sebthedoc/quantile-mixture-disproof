@@ -2,10 +2,11 @@
 \usepackage[T1]{fontenc}
 \usepackage{lmodern,amsmath,amssymb,amsthm,geometry}
 \usepackage[hidelinks]{hyperref}
-\geometry{margin=28mm}
+\geometry{margin=28mm}\emergencystretch=3em
 \newtheorem{theorem}{Theorem}
 \newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
 \newcommand{\D}{\mathcal{D}_n}
 \newcommand{\ind}[1]{\mathbf{1}_{\{#1\}}}
 \title{A counterexample to the quantile mixture conjecture\\of Chen, Liu, Liu and Wang}
@@ -14,7 +15,7 @@
 \begin{document}
 \maketitle
 \begin{abstract}
-Conjecture~1 of Chen, Liu, Liu and Wang (arXiv:2007.12338v2) is false, already in its weakest form (iii), for every $n\ge2$ and every strictly positive non-uniform weight vector. The counterexample is a mixture of two uniform laws, and the proof rests on a counting inequality. This failure of form (iii), with a non-increasing density, is checked in Lean~4. That the inclusion also fails with strictly decreasing densities is a hand argument. In Section~9, before Conjecture~1, the authors write of their Proposition~2 (uniform marginals, $n\ge3$): ``It remains unclear whether the same conclusion holds for $n = 2$ or other choices of $\Lambda$.'' A uniform example with a proof by hand shows that the conclusion does not hold for $n=2$. A refutation of the conjecture was announced earlier by Zixuan He (Zenodo 10.5281/zenodo.24669509, 30 November 2026). That record has since been removed. We have not seen it, including any proof it gave, and we claim no priority.
+Conjecture~1 of Chen, Liu, Liu and Wang (arXiv:2007.12338v2) is false, already in its weakest form (iii), for every $n\ge2$ and every strictly positive non-uniform weight vector. We show more. For $n\ge2$ and a doubly stochastic matrix $\Lambda$, the inclusion $\mathcal{D}_n(\mathbf F)\subseteq\mathcal{D}_n(\Lambda\otimes\mathbf F)$ holds for all tuples $\mathbf F$ of laws with decreasing densities if and only if $\Lambda$ is a permutation matrix, and the same is true for strictly decreasing, increasing and strictly increasing densities. One law with a strictly decreasing density separates the aggregation sets for every $n$ and all positive scale vectors $a$, $b$ with equal sums and $\max b<\max a$. We also give a lower bound for the total variation distance in the counterexample. These statements are checked in Lean~4 for couplings; the limit form of the distance bound and the uniform example below are proved by hand. In Section~9, before Conjecture~1, the authors write of their Proposition~2 (uniform marginals, $n\ge3$): ``It remains unclear whether the same conclusion holds for $n = 2$ or other choices of $\Lambda$.'' For $n = 2$ and all entries of $\Lambda$ equal to $1/2$ the conclusion fails; for uniform marginals and other $\Lambda$ the question remains open. A refutation of the conjecture was announced earlier by Zixuan He (Zenodo 10.5281/zenodo.24669509, 30 November 2026). That record has since been removed. We have not seen it, including any proof it gave, cannot tell whether it contains any of the results here, and claim no priority.
 \end{abstract}
 
 \section{Statement}
@@ -26,7 +27,7 @@ Conjecture~1 of \cite{CLLW} asserts that $\D(\mathbf F)\subseteq\D(\Lambda\otime
 $\D(F^{n\lambda_1},\dots,F^{n\lambda_n})\subseteq\D(F,\dots,F)$.
 \end{quote}
 
-\paragraph{Prior work.} A refutation of the conjecture was announced earlier by Zixuan He (Zenodo 10.5281/zenodo.24669509, 30 November 2026). That record has since been removed. We have not seen it, including any proof it gave, and we claim no priority.
+\paragraph{Prior work.} A refutation of the conjecture was announced earlier by Zixuan He (Zenodo 10.5281/zenodo.24669509, 30 November 2026). That record has since been removed. We have not seen it, including any proof it gave, cannot tell whether it contains any of the results here, and claim no priority.
 
 \section{The counterexample}
 \begin{theorem}\label{main}
@@ -66,7 +67,7 @@ By \eqref{small} the sum of the two right sides exceeds $1+(n-2)\varepsilon$. By
 \paragraph{An instance.} For $n=2$, $\lambda=(3/4,1/4)$ and $\varepsilon=1/20$ the construction gives $P(S>1/10)+P(S>1)\ge 13/15+1/6=31/30$, while every coupling of two copies of $F$ gives at most $1$.
 
 \section{Uniform marginals, \texorpdfstring{$n=2$}{n=2}}
-Proposition~2 of \cite{CLLW} states that $\D(\mathbf F)\subseteq\D(\Lambda\otimes\mathbf F)$ for uniform marginals, $n\ge3$ and all entries of $\Lambda$ equal to $1/n$. In Section~9, before Conjecture~1, the authors write: ``It remains unclear whether the same conclusion holds for $n = 2$ or other choices of $\Lambda$.'' The following answers the case $n=2$ in the negative. It is proved by hand and is not formalised.
+Proposition~2 of \cite{CLLW} states that $\D(\mathbf F)\subseteq\D(\Lambda\otimes\mathbf F)$ for uniform marginals, $n\ge3$ and all entries of $\Lambda$ equal to $1/n$. In Section~9, before Conjecture~1, the authors write: ``It remains unclear whether the same conclusion holds for $n = 2$ or other choices of $\Lambda$.'' For $n = 2$ and all entries of $\Lambda$ equal to $1/2$ the conclusion fails; for uniform marginals and other $\Lambda$ the question remains open. The case that fails is the following. It is proved by hand and is not formalised. The results of Sections~\ref{class-sec} to~\ref{tv-sec} concern non-uniform marginals and do not answer the question.
 
 \begin{proposition}\label{uniform}
 \[\mathcal{D}_2(U[-1,1],U[-1/2,1/2])\nsubseteq\mathcal{D}_2(U[-3/4,3/4],U[-3/4,3/4]),\]
@@ -78,26 +79,109 @@ Let $X\sim U[-1,1]$ and $Y=\operatorname{sign}(X)/2-X$. Then $Y\sim U[-1/2,1/2]$
 
 The impossibility also follows from Theorem~3.4 of \cite{MWW} (numbering of arXiv:1811.11981v2): a two-point law with mean $1$ on $\{c,c+b\}$, $b>0$, is the law of a sum of two $U[0,1]$ variables if and only if $1/b$ is an integer. Here $(X_1+X_2+3/2)/(3/2)$ would take the values $2/3$ and $4/3$, so $b=2/3$. Proposition~\ref{uniform} is also a failure of (iii) with $\lambda=(2/3,1/3)$; it does not cover other $n$ or $\lambda$.
 
-\section{Consequences}\label{cons}
-The statements in this section are proved by hand and are not formalised.
+\section{The other forms of the conjecture}\label{cons}
+Forms (i) and (ii) of \cite{CLLW} and its main statement imply (iii), so Theorem~\ref{main} shows that they are false as well; this step is a hand argument. For the main statement and every $\Lambda$ that is not a permutation matrix, Theorem~\ref{class} gives more.
 
-\paragraph{The other forms.} Forms (i) and (ii) of \cite{CLLW} and its main statement imply (iii), so they are false as well. For the main statement take $\mathbf F=(F^{a_1},\dots,F^{a_n})$ and all entries of $\Lambda$ equal to $1/n$: since the $a_i$ average to one, $\Lambda\otimes\mathbf F=(F,\dots,F)$.
+\section{Which matrices keep the inclusion}\label{class-sec}
+For a doubly stochastic $\Lambda$ the tuple $\Lambda\otimes\mathbf F$ has quantile functions $\sum_j\Lambda_{ij}F_j^{-1}$. Hence
+\begin{equation}\label{image}
+\Lambda\otimes(F^{a_1},\dots,F^{a_n})=(F^{b_1},\dots,F^{b_n}),\qquad b=\Lambda a.
+\end{equation}
+Let $\mathcal M_I$ be the laws with an increasing density on their support, and for $\varepsilon\in(0,1)$ put $F_\varepsilon=(1-\frac1n)U[0,\varepsilon]+\frac1nU[0,1]$ (the law $F$ of Theorem~\ref{main}), let $H$ have density $2(1-x)$ on $[0,1]$, and set $G_\varepsilon=(1-\varepsilon)F_\varepsilon+\varepsilon H$, which has a strictly decreasing density on $[0,1]$.
 
-\paragraph{Increasing densities.} Let $G$ be the law of $1-X$ with $X\sim F$. Replacing each $X_i$ by $a_i-X_i$ turns the marginals $F^{a_i}$ into $G^{a_i}$ and the sum $S$ into $n-S$; with all $a_i=1$ the same holds for $F$ and $G$. Hence the inclusion (iii) also fails for $G$, which has an increasing (non-strictly) density.
+\begin{lemma}\label{sep}
+Let $n\ge2$, $a,b\in(0,\infty)^n$ with $\max_i b_i<\max_i a_i$. For all small $\varepsilon>0$,
+$\D(G_\varepsilon^{a_1},\dots,G_\varepsilon^{a_n})\nsubseteq\D(G_\varepsilon^{b_1},\dots,G_\varepsilon^{b_n})$.
+\end{lemma}
+\begin{proof}
+Put $A=\sum_ib_i$, $B=\max b_i$, $M=\max a_i=a_{j^*}$.
 
-\paragraph{Strictly decreasing densities.} Let $H$ have density $2(1-x)$ on $[0,1]$ and put $G=(1-d)F+dH$ with $0<d<1$. Then $G$ has a strictly decreasing density and total variation distance at most $d$ from $F$. Couplings of copies of $G$ can be glued to couplings of copies of $F$, and likewise for the scaled laws, so that the two vectors differ with probability at most $nd$. Each of the two probabilities then moves by at most $nd$. The separation survives if
-\[4nd<\frac{1-1/M}{n}-\varepsilon\Bigl(\sum_{i=1}^n\frac1{a_i}+n-2\Bigr).\]
+\emph{Upper bound.} Let $A\varepsilon<B$, $X_i\sim G_\varepsilon^{b_i}$ with any dependence, $S=\sum X_i$. Pointwise
+\[\ind{S>A\varepsilon}+\ind{S>B}\le\sum_i\ind{X_i>b_i\varepsilon}+\sum_i\ind{X_i>B-\varepsilon(A-b_i)}.\]
+If $S\le A\varepsilon$ the left side is $0$. If $S>A\varepsilon=\sum b_i\varepsilon$, some $X_i>b_i\varepsilon$. If moreover $S>B$, then either a second index has $X_k>b_k\varepsilon$, or $X_k\le b_k\varepsilon$ for all $k\ne i$ and then $X_i>B-\varepsilon(A-b_i)$.
+Write $X_i=b_iY_i$, $Y_i\sim G_\varepsilon$. Then $P(Y_i>\varepsilon)\le\frac{1-\varepsilon}{n}+\varepsilon$. The second threshold is at least $u_i=1-\varepsilon(A-b_i)/b_i$ (since $B\ge b_i$), and $u_i\in[\varepsilon,1]$ for small $\varepsilon$, so $P(Y_i>u_i)\le\frac{1-u_i}{n}+\varepsilon$. Summing,
+\[P(S>A\varepsilon)+P(S>B)\le 1-\varepsilon+\frac{\varepsilon}{n}\sum_i\frac{A-b_i}{b_i}+2n\varepsilon=:u(\varepsilon)\to1 .\]
 
+\emph{Lower bound.} Choose $J$ uniform on $\{1,\dots,n\}$; given $J=j$ let the $X_i$ be independent, $X_j\sim U[0,a_j]$, $X_i\sim U[0,a_i\varepsilon]$ ($i\ne j$). Then $X_i\sim F_\varepsilon^{a_i}$ and $S\ge X_J\ge0$, so
+\[P(S>A\varepsilon)+P(S>B)\ge\frac1n\sum_j\Big(1-\frac{A\varepsilon}{a_j}\Big)+\frac1n\Big(1-\frac BM\Big).\]
+Mixing this coupling (weight $1-\varepsilon$) with any coupling of $H^{a_1},\dots,H^{a_n}$ (weight $\varepsilon$) gives marginals $G_\varepsilon^{a_i}$, and both probabilities are at least $(1-\varepsilon)$ times the previous ones. The lower bound $\ell(\varepsilon)$ tends to $1+\frac1n(1-B/M)>1$. So $\ell(\varepsilon)>u(\varepsilon)$ for small $\varepsilon$.
+\end{proof}
+
+
+\begin{theorem}\label{class}
+Let $n\ge2$ and $\Lambda$ doubly stochastic. The following are equivalent: (i) $\D(\mathbf F)\subseteq\D(\Lambda\otimes\mathbf F)$ for all $\mathbf F\in\mathcal M_D^n$; (ii) $\Lambda$ is a permutation matrix. The same holds with $\mathcal M_D$ replaced by strictly decreasing, increasing, or strictly increasing densities.
+\end{theorem}
+\begin{proof}
+(ii)$\Rightarrow$(i): $\Lambda\otimes\mathbf F$ is a rearrangement of $\mathbf F$ and the sum is symmetric.
+
+(i)$\Rightarrow$(ii): suppose $\Lambda$ is not a permutation matrix. Some column $j$ has all entries $<1$: otherwise every column contains a $1$, column sums make each column a unit vector, and row sums put the ones in distinct rows. Take $a=\mathbf 1+e_j$, $b=\Lambda a=\mathbf 1+\Lambda e_j$. Then $\max a=2>\max b$. Lemma~\ref{sep} and \eqref{image} give the failure with $F_i=G_\varepsilon^{a_i}$, all strictly decreasing.
+
+\emph{Increasing densities.} Let $\widehat G$ be the law of $1-Y$, $Y\sim G$. Replacing $X_i$ by $a_i-X_i$ maps couplings of $G^{a_i}$ onto couplings of $\widehat G^{a_i}$ and $S$ to $\sum a_i-S$. Since $\sum a_i=\sum b_i$, the inclusion $\D(\widehat G^{a})\subseteq\D(\widehat G^{b})$ implies $\D(G^{a})\subseteq\D(G^{b})$.
+\end{proof}
+
+\paragraph{Explicit parameter.} If $m<1$ bounds column $j$, then $\varepsilon=(1-m)/(16n^2)$ works for $a=\mathbf 1+e_j$ (checked in Lean, \texttt{separation}).
+
+\section{One marginal for all problems}\label{univ-sec}
+The first step passes a failure of the inclusion from one block of a law to the whole law.
+
+\begin{lemma}\label{loc}
+Let $\mu$ be atomless with $\int|t|\,d\mu<\infty$, and suppose $\mu=\mu_1+\kappa\,\zeta_{c,h}+\mu_3$, where $\kappa>0$, $\zeta$ is a probability law on $[0,1]$, $\zeta_{c,h}$ is the law of $c+hZ$ ($Z\sim\zeta$, $h>0$), $\mu_1$ lives on $(-\infty,c)$ and $\mu_3$ on $(r,\infty)$, $r=c+h$. Let $a,b\in(0,\infty)^n$ with $\sum a_i=\sum b_i=A$. If $\D(\mu^{a})\subseteq\D(\mu^{b})$ then $\D(\zeta^{a})\subseteq\D(\zeta^{b})$.
+\end{lemma}
+\begin{proof}
+Take $Z_i\sim\zeta^{a_i}$ coupled arbitrarily. Define $X\in\mathbb R^n$ as a mixture of three laws: $X=(a_it)_i$ with $t\sim\mu_1$ (mass $\mu_1(\mathbb R)$), $X=(a_ic+hZ_i)_i$ (mass $\kappa$), and $X=(a_it)_i$ with $t\sim\mu_3$. Then $X_i\sim\mu^{a_i}$. With $S=\sum X_i$, the three parts lie in $\{S<Ac\}$, $\{Ac\le S\le Ar\}$, $\{S>Ar\}$.
+
+By assumption there are $Y_i\sim\mu^{b_i}$ with $\sum Y_i\overset d=S$. Only the third part contributes to $E(S-Ar)_+$, which is $A\int(t-r)_+\,d\mu$. Hence
+\[E\Big(\sum_i(Y_i-b_ir)\Big)_+=A\int(t-r)_+d\mu=\sum_iE(Y_i-b_ir)_+ .\]
+As $(\sum w_i)_+\le\sum(w_i)_+$, with equality only if all $w_i\ge0$ or all $w_i\le0$, almost surely all $Y_i\ge b_ir$ or all $Y_i\le b_ir$. The same with $E(Ac-S)_+$: all $Y_i\ge b_ic$ or all $Y_i\le b_ic$. The marginals have no atoms, so almost surely exactly one of
+\[\{\forall i:\,Y_i<b_ic\},\quad M=\{\forall i:\,b_ic<Y_i<b_ir\},\quad\{\forall i:\,Y_i>b_ir\}\]
+occurs, and $M=\{Ac\le\sum Y_i\le Ar\}$ up to null sets. Consequently $P(M,\,Y_i\in s)=\mu^{b_i}\big(s\cap(b_ic,b_ir)\big)$, so $P(M)=\kappa$ and, given $M$, $W_i=(Y_i-b_ic)/h\sim\zeta^{b_i}$. Finally the law of $\sum Y_i$ restricted to $[Ac,Ar]$ equals that of $S$ restricted to $[Ac,Ar]$, which is $\kappa$ times the law of $Ac+h\sum Z_i$. Therefore $\sum W_i\overset d=\sum Z_i$.
+\end{proof}
+
+No gluing of dependence structures is needed: the construction is a mixture of three couplings, and atoms of the \emph{sum} at $Ac$ or $Ar$ do no harm, since the outer parts lie strictly outside $[Ac,Ar]$.
+
+
+\begin{theorem}\label{univ}
+There is one law $F^\star$ with a strictly decreasing density on $[0,1]$ such that for every $n\ge2$ and all $a,b\in(0,\infty)^n$ with $\sum a_i=\sum b_i$ and $\max b_i<\max a_i$,
+\[\D(F^{\star a_1},\dots,F^{\star a_n})\nsubseteq\D(F^{\star b_1},\dots,F^{\star b_n}).\]
+\end{theorem}
+\begin{proof}
+Enumerate the pairs $(n,k)$, $n\ge2$, $k\ge0$, as $(n_m,k_m)$, $m\ge0$, and put $\varepsilon_m=1/(k_m+2)$, $I_m=[c_m,c_{m+1})$ with $c_m=1-2^{-m}$. Let $g_m$ be the density of $G_{\varepsilon_m}$ (for $n=n_m$); on $[0,1)$ it lies between two constants $0<\underline g_m\le\overline g_m$. Define $f(x)=w_m\,g_m\big((x-c_m)/|I_m|\big)$ on $I_m$ with $w_0=1$, $w_{m+1}=w_m\underline g_m/(2\overline g_{m+1})$. Then $\sup_{I_{m+1}}f\le w_{m+1}\overline g_{m+1}=w_m\underline g_m/2<\inf_{I_m}f$, so $f$ is strictly decreasing on $[0,1)$; it is bounded and positive. Set $f(1)=0$, normalise, and let $F^\star$ be the resulting law.
+
+Given $n,a,b$, Lemma~\ref{sep} gives $k$ with $\D(G_\varepsilon^{a})\nsubseteq\D(G_\varepsilon^{b})$, $\varepsilon=1/(k+2)$. Let $m$ be the index of $(n,k)$. $F^\star$ restricted to $I_m$ is a positive multiple of the law of $c_m+|I_m|Z$, $Z\sim G_\varepsilon$. Apply Lemma~\ref{loc}.
+\end{proof}
+
+\begin{corollary}
+(1) For every $n\ge2$ and every $\lambda\in(0,1)^n$, $\sum\lambda_i=1$, $\lambda\ne(\frac1n,\dots,\frac1n)$: $\D(F^{\star n\lambda_1},\dots,F^{\star n\lambda_n})\nsubseteq\D(F^\star,\dots,F^\star)$.
+(2) For every $n\ge2$ and every doubly stochastic $\Lambda$ that is not a permutation matrix there is $a$ with $\D(F^{\star a})\nsubseteq\D(\Lambda\otimes F^{\star a})$.
+(3) The law of $1-Y$, $Y\sim F^\star$, has a strictly increasing density and the same property.
+\end{corollary}
+\begin{proof}
+(1) $a=n\lambda$, $b=\mathbf 1$. (2) $a=\mathbf 1+e_j$ as in Theorem~\ref{class}. (3) The reflection argument of Theorem~\ref{class}.
+\end{proof}
+
+The cases with $b$ majorised by $a$, $b$ not a permutation of $a$, and $\max b=\max a$ are not decided here.
+
+\section{Total variation}\label{tv-sec}
+\begin{theorem}
+Let $n\ge2$, $a\in(0,\infty)^n$, $n\varepsilon<1$, $F=F_\varepsilon$, and $S$ the sum under the coupling of Lemma~\ref{sep} (marginals $F^{a_i}$). For every $\nu\in\D(F,\dots,F)$ and every $j$,
+\[d_{TV}(\mathcal L(S),\nu)\ge\tfrac12\Big(\tfrac{1-1/a_j}{n}-\varepsilon\Big(\sum_i\tfrac1{a_i}+n-2\Big)\Big).\]
+Hence $\liminf_{\varepsilon\downarrow0}\operatorname{dist}_{TV}(\mathcal L(S),\D(F,\dots,F))\ge(1-1/M)/(2n)$, $M=\max a_i$.
+\end{theorem}
+\begin{proof}
+Every $\nu\in\D(F,\dots,F)$ has $\nu(n\varepsilon,\infty)+\nu(1,\infty)\le1+(n-2)\varepsilon$ (upper bound of Lemma~\ref{sep} with $b=\mathbf 1$, without $H$), while $S$ gives at least $1-\varepsilon\sum1/a_i+(1-1/a_j)/n$. One of the two events carries half of the difference.
+\end{proof}
+This is a lower bound only; no claim of sharpness.
 \section{What is checked in Lean}
-The file \texttt{lean/QuantileMixture.lean} (Lean 4.36.0, Mathlib v4.36.0) proves:
-\begin{itemize}
-\item \texttt{conjecture\_iii\_false}: for every $n\ge2$ and every $\lambda$ as in Theorem~\ref{main} there is $\varepsilon\in(0,1)$ for which the inclusion (iii) fails;
-\item \texttt{not\_subset}: the failure under $n\varepsilon<1$ and \eqref{small};
-\item \texttt{F\_eq\_withDensity}, \texttt{density\_antitone}, \texttt{density\_support}: $F$ has the stated non-increasing density on $[0,1]$.
+The files in \texttt{lean/} (Lean 4.36.0, Mathlib v4.36.0) prove:
+\begin{itemize}\raggedright
+\item \texttt{QuantileMixture}: \texttt{conjecture\_iii\_false} (Theorem~\ref{main} for a suitable $\varepsilon$), \texttt{not\_subset}, and \texttt{F\_eq\_withDensity}, \texttt{density\_antitone}, \texttt{density\_support} for the density of $F$;
+\item \texttt{Classification}: \texttt{quantileMix\_scale} (equation \eqref{image}), \texttt{classification\_decreasing}, \texttt{classification\_strictly\_decreasing}, \texttt{classification\_increasing}, \texttt{classification\_of} (which covers strictly increasing densities), and \texttt{separation} (the explicit $\varepsilon$);
+\item \texttt{Universal}: \texttt{localisation}, \texttt{univF\_strictDec}, \texttt{universal\_witness}, \texttt{universal\_form\_iii}, \texttt{universal\_matrix}, \texttt{universal\_increasing};
+\item \texttt{Distance}: \texttt{tv\_lower}, the bound at a fixed $\varepsilon$. The statement about the limit is not formalised.
 \end{itemize}
-It uses only the axioms \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}. In Lean, $\D$ is defined through couplings, that is, probability measures on $\mathbb{R}^n$ with the given marginals. That this gives the same set of laws as random variables on an atomless space is standard and not formalised. Sections~3 and~4 are not formalised.
+The printed theorems use only the axioms \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}. In Lean, $\D$ is defined through couplings, that is, probability measures on $\mathbb{R}^n$ with the given marginals; that this gives the same set of laws as random variables on an atomless space is standard and not formalised. In Lean a decreasing density lives on a bounded interval, a subclass of $\mathcal M_D$; the failure of the inclusion carries over to $\mathcal M_D$, and the inclusion for permutation matrices is proved for arbitrary laws. The uniform example of Section~3 and the step to forms (i) and (ii) are not formalised.
 
-The method is elementary. It does not touch the inequality for Value-at-Risk that \cite{CLLW} proves. The counterexample, the proof, the Lean file, the check of the statement and the search for an earlier answer were produced by AI; the search was not exhaustive, and no human referee has examined the work.
+The methods are elementary. They do not touch the inequality for Value-at-Risk that \cite{CLLW} proves. The counterexample, the classification, the universal law, the distance bound, the proofs, the Lean files, the check of the statements and the search for an earlier answer were produced by AI; the search was not exhaustive, and no human referee has examined the work.
 
 \begin{thebibliography}{9}
 \bibitem{CLLW} Y.~Chen, P.~Liu, Y.~Liu and R.~Wang, Ordering and inequalities for mixtures on risk aggregation, arXiv:2007.12338v2; \emph{Mathematical Finance} 32 (2022), 421--451, \href{https://doi.org/10.1111/mafi.12323}{doi:10.1111/mafi.12323}. The arXiv version is the one used here; the journal text was not read.

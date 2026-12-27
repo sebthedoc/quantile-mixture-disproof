@@ -1,5 +1,5 @@
 name = "quantile_mixture_disproof"
-defaultTargets = ["QuantileMixture"]
+defaultTargets = ["QuantileMixture", "Classification", "Universal", "Distance"]
 
 [[require]]
 name = "mathlib"
@@ -8,4 +8,16 @@ rev = "v4.36.0"
 
 [[lean_lib]]
 name = "QuantileMixture"
+srcDir = "lean"
+
+[[lean_lib]]
+name = "Classification"
+srcDir = "lean"
+
+[[lean_lib]]
+name = "Universal"
+srcDir = "lean"
+
+[[lean_lib]]
+name = "Distance"
 srcDir = "lean"

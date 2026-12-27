@@ -1,6 +1,6 @@
 # A Counterexample to the Quantile Mixture Conjecture of Chen, Liu, Liu and Wang
 
-Archived on Zenodo: [doi:10.5281/zenodo.25693128](https://doi.org/10.5281/zenodo.25693128) (version 1.0.0).
+Archived on Zenodo: [doi:10.5281/zenodo.25694356](https://doi.org/10.5281/zenodo.25694356) (version 1.1.0); all versions: [doi:10.5281/zenodo.25693127](https://doi.org/10.5281/zenodo.25693127).
 
 A refutation of the conjecture was announced earlier by Zixuan He (Zenodo 10.5281/zenodo.24669509, 30 November 2026). That record has since been removed. We have not seen it, including any proof it gave, cannot tell whether it contains any of the results here, and claim no priority.
 
